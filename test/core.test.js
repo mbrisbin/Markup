@@ -43,7 +43,8 @@ test('scope filter keeps the folder and ~/.claude docs, drops scratch and media'
 
 test('hook logs a granted folder and ignores others', () => {
   const hook = path.join(__dirname, '..', 'hook', 'markup-hook.js');
-  const run = (payload) => execFileSync('node', [hook], { input: JSON.stringify(payload), env: process.env });
+  const env = { ...process.env, CLAUDE_CONFIG_DIR: path.join(tmp, 'claude-empty') }; // keep the real ~/.claude/CLAUDE.md out
+  const run = (payload) => execFileSync('node', [hook], { input: JSON.stringify(payload), env });
   const base = { hook_event_name: 'PostToolUse', session_id: 's1', tool_name: 'Read', tool_use_id: 't1',
     tool_input: { file_path: doc }, tool_response: { type: 'text', file: { filePath: doc, startLine: 1, numLines: 8, totalLines: 8 } } };
   run({ ...base, cwd: repo });
@@ -251,6 +252,39 @@ test('report file names map back to their period (for rewriting old reports)', (
     }
   }
   assert.strictEqual(nowFor('notes.md'), null);
+});
+
+test('session start picks up the user CLAUDE.md, folders above the project and @imports', () => {
+  const { autoContextFiles } = require('../src/core/autocontext');
+  const root = path.join(tmp, 'auto');
+  const proj = path.join(root, 'work', 'proj');
+  const cfg = path.join(root, 'config');
+  fs.mkdirSync(path.join(proj, 'docs'), { recursive: true });
+  const mem = path.join(cfg, 'projects', proj.replace(/[^A-Za-z0-9]/g, '-'), 'memory', 'MEMORY.md');
+  fs.mkdirSync(path.dirname(mem), { recursive: true });
+  fs.writeFileSync(path.join(cfg, 'CLAUDE.md'), 'user rules\n');
+  fs.writeFileSync(path.join(root, 'CLAUDE.md'), 'above the project\n');
+  fs.writeFileSync(path.join(proj, 'CLAUDE.md'), [
+    'See @docs/style.md and @docs/style.md again.',
+    'Mail me@example.com, ignore `@docs/code.md`.',
+    '```', '@docs/fenced.md', '```', '@./missing.md', '',
+  ].join('\n'));
+  fs.writeFileSync(path.join(proj, 'docs', 'style.md'), 'style\n@../docs/deep.md\n');
+  fs.writeFileSync(path.join(proj, 'docs', 'deep.md'), 'deep\n@style.md\n'); // a loop back is followed once
+  for (const f of ['code.md', 'fenced.md']) fs.writeFileSync(path.join(proj, 'docs', f), 'x\n');
+  fs.writeFileSync(mem, 'mem\n');
+  process.env.CLAUDE_CONFIG_DIR = cfg;
+  try {
+    const got = autoContextFiles(proj).map((f) => f.path);
+    assert.deepStrictEqual(got, [
+      path.join(cfg, 'CLAUDE.md'),
+      path.join(root, 'CLAUDE.md'),
+      path.join(proj, 'CLAUDE.md'),
+      path.join(proj, 'docs', 'style.md'),
+      path.join(proj, 'docs', 'deep.md'),
+      mem,
+    ]);
+  } finally { delete process.env.CLAUDE_CONFIG_DIR; }
 });
 
 test('hook install updates an entry left by the old hook name in place', () => {
