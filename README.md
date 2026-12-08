@@ -11,6 +11,10 @@ It's a local desktop app. Your projects stay read-only, apart from markdown you 
 
 ![Overview](docs/images/overview.png)
 
+## Motivation
+
+Inspired by some of Poteo's work in agentic teams I wanted a way to keep a nice clean workspace when considering outdated instructions, comments, and to get some insight into what the agents are reading. Markdown, comments, docstrings, etc seem to be a way for agents to justify their actions even when unprompted to do so and this simple tool just allows for viewing into what may need to be cleaned up.
+
 ## Get started
 
 ```bash
@@ -43,6 +47,7 @@ Click **Grant a folder…** and pick a project. That's it:
 ![Agents tab](docs/images/agents.jpeg)
 
 **Also:**
+
 - **Activity**: every read, filterable by file, line, agent, session or day.
 - **Reports**: daily and weekly summaries, saved as markdown.
 - **Reset**: start a fresh count without losing history. All-time totals are always kept.
