@@ -1,0 +1,22 @@
+{
+  "name": "markup",
+  "productName": "Markup",
+  "version": "0.1.0",
+  "description": "Markup: see how often AI agents read your markdown and code comments, and catch stale docs before they mislead the next agent.",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "import": "node src/cli.js import",
+    "report:daily": "node src/cli.js report daily",
+    "report:weekly": "node src/cli.js report weekly",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.0"
+  }
+}

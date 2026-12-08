@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>Markup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">◧</span> Markup</div>
+
+    <section>
+      <h2>Folders</h2>
+      <ul id="folders" class="folders"></ul>
+      <button id="addFolder" class="ghost">+ Grant a folder…</button>
+    </section>
+
+    <section>
+      <h2>Time span</h2>
+      <div id="ranges" class="seg">
+        <button data-range="1">24h</button>
+        <button data-range="7">7d</button>
+        <button data-range="30">30d</button>
+        <button data-range="90">90d</button>
+        <button data-range="0">All</button>
+      </div>
+      <div class="reset-row">
+        <button id="sinceReset" class="chip" data-range="reset">Since reset</button>
+        <button id="resetBtn" class="ghost small" title="Start counting from now. Logs and reports are kept.">Reset</button>
+      </div>
+      <div id="resetInfo" class="muted small"></div>
+    </section>
+
+    <section class="foot">
+      <div id="hookStatus" class="hook"></div>
+      <button id="refresh" class="ghost">Re-scan now</button>
+      <div id="status" class="muted small"></div>
+    </section>
+  </aside>
+
+  <main>
+    <nav id="tabs" class="tabs">
+      <button data-tab="overview" class="on">Overview</button>
+      <button data-tab="markdown">Markdown</button>
+      <button data-tab="comments">Comments</button>
+      <button data-tab="activity">Activity</button>
+      <button data-tab="agents">Agents</button>
+      <button data-tab="reports">Reports</button>
+      <button data-tab="setup">Setup</button>
+    </nav>
+    <div id="view" class="view"></div>
+  </main>
+
+  <script src="../../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="../../node_modules/dompurify/dist/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
