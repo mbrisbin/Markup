@@ -13,7 +13,7 @@ It's a local desktop app. Your projects stay read-only, apart from markdown you 
 
 ## Motivation
 
-Inspired by some of Poteo's work in agentic teams I wanted a way to keep a nice clean workspace when considering outdated instructions, comments, and to get some insight into what the agents are reading. Markdown, comments, docstrings, etc seem to be a way for agents to justify their actions even when unprompted to do so and this simple tool just allows for viewing into what may need to be cleaned up.
+Inspired by some of Lauren Tan's (@poteto) work in agentic teams I wanted a way to keep a nice clean workspace when considering outdated instructions, comments, and to get some insight into what the agents are reading. Markdown, comments, docstrings, etc seem to be a way for agents to justify their actions even when unprompted to do so and this simple tool just allows for viewing into what may need to be cleaned up.
 
 ## Get started
 
