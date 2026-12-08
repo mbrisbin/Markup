@@ -1,5 +1,7 @@
 # Markup
 
+**Warning**: Made by agents. Proceed with extreme caution :-)
+
 See which docs your AI agents actually read, and catch the stale ones before they mislead the next agent.
 
 Markup watches Claude Code (and its sub-agents, skills and plugins) and counts how often it reads:
