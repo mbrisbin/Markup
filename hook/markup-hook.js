@@ -37,7 +37,7 @@ function handle(payload) {
   };
 
   if (payload.hook_event_name === 'SessionStart') {
-    const events = autoContextFiles(payload.cwd, folder).map((f) => ({
+    const events = autoContextFiles(payload.cwd).map((f) => ({
       ts: common.ts, session: common.session, agent: 'main', tool: 'SessionStart',
       kind: 'auto', path: f.path, start: 1, end: f.lines, totalLines: f.lines,
       id: `auto:${common.session}:${f.path}`, src: 'hook',
